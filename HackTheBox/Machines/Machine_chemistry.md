@@ -1,9 +1,10 @@
-status: #pwnd 
-level: #easy 
-tags: #linux #web #LFI
-tools: Pwnbox oder Kali Linux, nmap, browser, sqlite3, nc
+---
+Name: Chemistry
+Status: pwnd
+Level: Easy
+CVE: CVE-2024-23346, CVE-2024-23334
+---
 
---- 
 # Ziel 
 - auf Server kommen 
 - user.txt finden und auslesen (immer im Home Verzeichnis von einem User auf dem System z.b /home/rosa/user.txt) 

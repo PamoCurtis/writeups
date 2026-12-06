@@ -1,11 +1,12 @@
-status: #pwnd 
-ctf: #hacktheboo2025 
-level: #medium 
-type: #web 
-challenge: the wax-circle reclaimed 
-helper: #sourcecode 
-
 ---
+Name: The Wax-Circle Reclaimed
+CTF: HackTheBox2025
+Status: pwnd
+Level: Medium
+Category: Web
+Resources: Sourcecode
+---
+
 # website 
 - couchdb with db credentials: http://admin:waxcircle2025@127.0.0.1:5984 
 - couchdb database users where all user informations are stored 

@@ -1,11 +1,13 @@
-status: #pwnd 
-ctf: #hacktheboo2025 
-level: #easy 
-type: #reversing 
-challenge: the wax-circle reclaimed 
-helper: #executable 
-
 ---
+Name: Rusted Oracle
+CTF: HackTheBox2025
+Status: pwnd
+Level: Easy
+Category: Reversing
+Resources: Executable
+---
+
+
 
 # static analysis 
 - file command shows us that its an ELF executable 
@@ -72,17 +74,17 @@ radare2 -d ./rusted_oracle
  
  - Here is the panel mode, on the left the assembly code with some helpful comments from radare2, top right is our stack und bottom right the registry 
 
-![](../assets/hacktheboo25_rusted_oracle0.png)
+![](../../assets/hacktheboo25_rusted_oracle0.png)
 
  - we will first focus on the assembly code. Currently the binary stopped at the top address `0x657a1f59c2e0` 
  - in the following screenshot you can see just the assembly code. The known functions are written out which is very helpful for us like `sym.imp.printf` or at the bottom the `sym.machine_decoding_sequence` which is in our case the function of interest 
 
-![](../assets/hacktheboo25_rusted_oracle1.png)
+![](../../assets/hacktheboo25_rusted_oracle1.png)
 
  - lets set a breakpoint where the sym.machine_decoding_sequence function gets executed
  - we can either use the hexnumber `0x647a1f59c3c5` which sets the breakpoint where the functions gets called OR we can us the name `sym.machine_decoding_sequence` which sets the breakpoint at the start of the actual function 
  
-![](../assets/hacktheboo25_rusted_oracle2.png)
+![](../../assets/hacktheboo25_rusted_oracle2.png)
  
  - we use the function name and continue the binary afterwards 
 ```radare2
@@ -93,7 +95,7 @@ radare2 -d ./rusted_oracle
 
  - after writing Corwin Vell to the input the breakpoint hits 
  
-![](../assets/hacktheboo25_rusted_oracle3.png)
+![](../../assets/hacktheboo25_rusted_oracle3.png)
 
  - now in the function we see only 3 more functions are being called 
 ```
@@ -107,11 +109,11 @@ radare2 -d ./rusted_oracle
  -  lets continue our program till we are one line after the sym.imp.rand we can do that by pressing S which executes one line at a time 
  - now we are on the line with the assembly instruction `mov edi,eax` , this instruction moves the value in `eax` into `edi` which works as the register for the first parameter for the `sym.imp.sleep` function which expects one parameter int sleep(int s) 
  
-![](../assets/hacktheboo25_rusted_oracle4.png)
+![](../../assets/hacktheboo25_rusted_oracle4.png)
  
  - looking at the registers what value is currently in the `eax` register we see its the value `0x6b8b4567` or in decimal `1804289383` which is a little high 
  
-![](../assets/hacktheboo25_rusted_oracle5.png)
+![](../../assets/hacktheboo25_rusted_oracle5.png)
 
  - lets reduce this time, becauce we cant wait here forever, by changing the value of the `eax` (rax) register 
  
@@ -120,11 +122,11 @@ radare2 -d ./rusted_oracle
 dr eax=0x1 
 ```
 
-![](../assets/hacktheboo25_rusted_oracle6.png)
+![](../../assets/hacktheboo25_rusted_oracle6.png)
 
 - we changed the value of the `eax` (rax) register 
 - now lets continue execution 
 
-![](../assets/hacktheboo25_rusted_oracle7.png)
+![](../../assets/hacktheboo25_rusted_oracle7.png)
 
 - voila the sleep function only stopped the program for 1 second and we now have the flag

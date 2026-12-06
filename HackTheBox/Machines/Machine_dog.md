@@ -1,9 +1,9 @@
-status: #pwnd 
-level: #easy 
-tags: #linux #web #git #backdrop #RCE #PHP #privilege_escalation
-tools: Pwnbox oder Kali Linux, nmap, ssh, linpeas, python, git-dumper
-
 ---
+Name: Dog
+Status: pwnd
+Level: Easy
+---
+
 # Ziel 
 - auf Server kommen 
 - user.txt finden und auslesen (immer im Home Verzeichnis von einem User auf dem System z.b /home/johncusack/user.txt) 
@@ -113,7 +113,7 @@ Kein Bruteforce mit Hydra oder Burpsuite notwenig, es wurde einfach das Passwort
 Kommen wir nun zurück zu der eben gefundenen Authenticated RCE für Backdrop, vorallem zu dem vorhandenen Exploit dafür (https://www.exploit-db.com/exploits/52021).
 Über den Download Button laden wir uns den Exploit erstmal runter in unseren angelegten Ordner.
 
-![](../assets/htb_machine_dog1.png)
+![](../../assets/htb_machine_dog1.png)
 
 Wir überprüfen den Exploit natürlich erst einmal was er genau macht und wie dieser ausgeführt wird.
 Nun führen wir den Exploit einmal aus, es handelt sich um eine Python Datei.
@@ -135,7 +135,7 @@ Ebenso werden zwei Links ausgegeben über die wir die ZIP Datei hochladen könne
 Über den ersten Link laden wir die ZIP Datei hoch anhand des Buttons `manual installation`
 (http://dog.htb/?q=admin/installer/manual)
 
-![](../assets/htb_machine_dog2.png)
+![](../../assets/htb_machine_dog2.png)
 
 Problem: Es werden nur `tar`, `tgz`, `gz`, und `bz2`Dateien akzeptiert. Also zurück zu unserem Terminal
 
@@ -149,7 +149,7 @@ Jetzt laden wir diese Datei hoch über den Button `Browse...`und klicken danach 
 
 Nach dem Upload navigieren wir zu http://dog.htb/modules/shell/shell.php
 
-![](../assets/htb_machine_dog3.png)
+![](../../assets/htb_machine_dog3.png)
 
 Dort finden wir ein Eingabefeld vor in das wir nun beliebige Shell Befehle ausführen können
 

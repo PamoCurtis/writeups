@@ -1,10 +1,10 @@
-status: #pwnd 
-ctf: #hacktheboo2025 
-level: #easy 
-type: #forensic 
-challenge: watchtower of mists 
-helper: #pcap 
-
+---
+Name: Watchtower of Mists
+CTF: HackTheBox2025
+Status: pwnd
+Level: Easy
+Category: Forensics
+Resources: Pcap
 ---
 
 # pcap file 
